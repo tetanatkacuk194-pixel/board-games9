@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Світ настільних ігор — Варіант 27</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🎲 Каталог настільних ігор</h1>
+        <button id="theme-toggle">🌙 Темна тема</button>
+    </header>
+
+    <main>
+        <!-- Панель фільтрації -->
+        <section class="controls">
+            <input type="text" id="search-input" placeholder="Пошук гри за назвою...">
+            <select id="complexity-filter">
+                <option value="all">Усі рівні складності</option>
+                <option value="easy">Легка (1–2 / 5)</option>
+                <option value="medium">Середня (3 / 5)</option>
+                <option value="hard">Складна (4–5 / 5)</option>
+            </select>
+        </section>
+
+        <!-- Контейнер для карток ігор (заповнюється через JS) -->
+        <section id="games-container" class="games-grid"></section>
+
+        <!-- Форма додавання нової гри -->
+        <section class="add-game-section">
+            <h2>Додати нову гру</h2>
+            <form id="add-game-form">
+                <input type="text" id="game-title" placeholder="Назва гри" required>
+                <input type="text" id="game-players" placeholder="Кількість гравців (напр. 2–4)" required>
+                <input type="number" id="game-complexity" min="1" max="5" step="0.5" placeholder="Складність (1-5)" required>
+                <textarea id="game-rules" placeholder="Короткий огляд правил" required></textarea>
+                <button type="submit">Додати до каталогу</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
