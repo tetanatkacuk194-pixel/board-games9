@@ -2,40 +2,57 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Світ настільних ігор — Варіант 27</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Адаптивний каталог настільних ігор: огляд правил, кількість гравців та рейтинг складності.">
+    <title>Каталог настільних ігор — Адаптивна версія</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>🎲 Каталог настільних ігор</h1>
-        <button id="theme-toggle">🌙 Темна тема</button>
+    <header class="site-header">
+        <div class="header-container">
+            <a href="#" class="logo">🎲 Настільні ігри</a>
+            
+            <button id="burger-btn" class="burger-btn" aria-label="Відкрити меню" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav id="main-nav" class="main-nav">
+                <a href="#catalog-section" class="nav-link">Каталог</a>
+                <a href="#add-section" class="nav-link">Додати гру</a>
+                <button id="theme-toggle" class="theme-btn">🌙 Темна тема</button>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <!-- Панель фільтрації -->
-        <section class="controls">
-            <input type="text" id="search-input" placeholder="Пошук гри за назвою...">
-            <select id="complexity-filter">
+        <section id="catalog-section" class="controls">
+            <input type="text" id="search-input" placeholder="Пошук гри за назвою..." aria-label="Пошук гри">
+            <select id="complexity-filter" aria-label="Фільтр за складністю">
                 <option value="all">Усі рівні складності</option>
-                <option value="easy">Легка (1–2 / 5)</option>
-                <option value="medium">Середня (3 / 5)</option>
+                <option value="easy">Легка (1–2.5 / 5)</option>
+                <option value="medium">Середня (3–3.5 / 5)</option>
                 <option value="hard">Складна (4–5 / 5)</option>
             </select>
         </section>
 
-        <!-- Контейнер для карток ігор (заповнюється через JS) -->
         <section id="games-container" class="games-grid"></section>
 
-        <!-- Форма додавання нової гри -->
-        <section class="add-game-section">
+        <section id="add-section" class="add-game-section">
             <h2>Додати нову гру</h2>
             <form id="add-game-form">
-                <input type="text" id="game-title" placeholder="Назва гри" required>
-                <input type="text" id="game-players" placeholder="Кількість гравців (напр. 2–4)" required>
-                <input type="number" id="game-complexity" min="1" max="5" step="0.5" placeholder="Складність (1-5)" required>
-                <textarea id="game-rules" placeholder="Короткий огляд правил" required></textarea>
-                <button type="submit">Додати до каталогу</button>
+                <label for="game-title">Назва гри:</label>
+                <input type="text" id="game-title" placeholder="Наприклад: Монополія" required>
+
+                <label for="game-players">Кількість гравців:</label>
+                <input type="text" id="game-players" placeholder="Наприклад: 2–6 гравців" required>
+
+                <label for="game-complexity">Рейтинг складності (від 1 до 5):</label>
+                <input type="number" id="game-complexity" min="1" max="5" step="0.5" placeholder="2.5" required>
+
+                <label for="game-rules">Короткий огляд правил:</label>
+                <textarea id="game-rules" rows="3" placeholder="Опишіть мету та основні правила гри..." required></textarea>
+
+                <button type="submit" class="submit-btn">Додати до каталогу</button>
             </form>
         </section>
     </main>
