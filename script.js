@@ -1,4 +1,3 @@
-// 1. Масив об'єктів (Синтаксис JS: змінні, типи даних, об'єкти)
 const boardGames = [
     {
         title: "Колонізатори (Catan)",
@@ -26,24 +25,39 @@ const boardGames = [
     }
 ];
 
-// 2. Отримання посилань на елементи DOM
 const gamesContainer = document.getElementById('games-container');
 const searchInput = document.getElementById('search-input');
 const complexityFilter = document.getElementById('complexity-filter');
 const themeToggle = document.getElementById('theme-toggle');
 const addGameForm = document.getElementById('add-game-form');
 
-// 3. Функція динамічного створення елементів DOM
+const burgerBtn = document.getElementById('burger-btn');
+const mainNav = document.getElementById('main-nav');
+
+burgerBtn.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    burgerBtn.setAttribute('aria-expanded', isOpen);
+    burgerBtn.textContent = isOpen ? '✕' : '☰';
+});
+
+mainNav.addEventListener('click', (event) => {
+    if (event.target.classList.contains('nav-link')) {
+        mainNav.classList.remove('open');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+        burgerBtn.textContent = '☰';
+    }
+});
+
 function renderGames(gamesList) {
-    gamesContainer.innerHTML = ''; // Очищення контейнера
+    gamesContainer.innerHTML = '';
 
     gamesList.forEach((game, index) => {
-        const card = document.createElement('div');
+        const card = document.createElement('article');
         card.className = 'game-card';
 
         card.innerHTML = `
             <h3>${game.title}</h3>
-            <div>
+            <div class="badges">
                 <span class="badge">👥 ${game.players}</span>
                 <span class="badge">⭐ Складність: ${game.complexity} / 5</span>
             </div>
@@ -53,21 +67,14 @@ function renderGames(gamesList) {
 
         gamesContainer.appendChild(card);
     });
-
-    console.log(`[Налагодження] Відображено ігор: ${gamesList.length}`);
 }
 
-// 4. Обробка подій (кліки, введення тексту, зміна фільтрів)
-
-// Перемикання теми (зміна стилів елементів через класи)
 themeToggle.addEventListener('click', () => {
     document.body.classList.toggle('dark-theme');
     const isDark = document.body.classList.contains('dark-theme');
     themeToggle.textContent = isDark ? '☀️ Світла тема' : '🌙 Темна тема';
-    console.log(`[Подія] Тему змінено на: ${isDark ? 'Темну' : 'Світлу'}`);
 });
 
-// Делегування подій для кнопок "Показати/Сховати правила"
 gamesContainer.addEventListener('click', (event) => {
     if (event.target.classList.contains('toggle-rules-btn')) {
         const index = event.target.getAttribute('data-index');
@@ -80,7 +87,6 @@ gamesContainer.addEventListener('click', (event) => {
     }
 });
 
-// Фільтрація ігор за назвою та складністю
 function filterGames() {
     const searchText = searchInput.value.toLowerCase();
     const complexityValue = complexityFilter.value;
@@ -102,7 +108,6 @@ function filterGames() {
 searchInput.addEventListener('input', filterGames);
 complexityFilter.addEventListener('change', filterGames);
 
-// Додавання нової гри через форму
 addGameForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -114,10 +119,8 @@ addGameForm.addEventListener('submit', (event) => {
     };
 
     boardGames.push(newGame);
-    console.table(boardGames); // Виведення оновленого масиву в консоль для налагодження
     filterGames();
     addGameForm.reset();
 });
 
-// Початковий рендер сторінки
 renderGames(boardGames);
